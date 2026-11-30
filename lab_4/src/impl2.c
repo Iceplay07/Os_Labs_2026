@@ -22,7 +22,7 @@ float sin_integral(float a, float b, float e) {
         return 0.0f;
     }
 
-    const double count = ceil((right - left) / (double)e);
+    double count = ceil((right - left) / (double)e);
     if (count > 10000000.0) {
         return NAN;
     }

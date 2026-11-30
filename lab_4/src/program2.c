@@ -37,7 +37,7 @@ int open_library(Library *out, int implementation) {
     dlerror();
     integral = (sin_integral_func)dlsym(handle, "sin_integral");
 
-    const char *error = dlerror();
+    char *error = dlerror();
     if (error != NULL) {
         fprintf(stderr, "dlsym(sin_integral): %s\n", error);
         dlclose(handle);

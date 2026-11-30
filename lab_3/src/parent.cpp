@@ -16,7 +16,7 @@ void print_number(long long number) {
     unsigned long long value = number;
     if (number < 0) {
         write(STDOUT_FILENO, "-", 1);
-        value = 0 - value;
+        value = -value;
     }
 
     while (value > 0) {
@@ -64,6 +64,9 @@ int main(int argc, char **argv) {
         empty = sem_open(empty_name, O_CREAT | O_EXCL, 0600, 1);
         ready = sem_open(ready_name, O_CREAT | O_EXCL, 0600, 0);
     }
+
+
+
     if (empty != SEM_FAILED && ready != SEM_FAILED) {
         pid = fork();
     }
